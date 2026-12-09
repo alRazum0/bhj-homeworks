@@ -4,10 +4,11 @@ class Game {
     this.wordElement = container.querySelector('.word');
     this.winsElement = container.querySelector('.status__wins');
     this.lossElement = container.querySelector('.status__loss');
+    this.timerElement = container.querySelector('.status__timer');
 
     this.reset();
-
     this.registerEvents();
+    this.startTimer();
   }
 
   reset() {
@@ -25,6 +26,23 @@ class Game {
       При неправильном вводе символа - this.fail();
       DOM-элемент текущего символа находится в свойстве this.currentSymbol.
      */
+    document.addEventListener('keyup', (event) => {
+      if (event.key === this.currentSymbol.textContent) {
+        this.success();
+      } else {
+        this.fail();
+      }
+    });
+  }
+
+  startTimer() {
+    setInterval(() => {
+      const time = Number(this.timerElement.textContent) - 1; 
+      this.timerElement.textContent = time;
+      if (time === 0) {
+        this.fail();
+      }
+    }, 1000);
   }
 
   success() {
@@ -56,6 +74,7 @@ class Game {
     const word = this.getWord();
 
     this.renderWord(word);
+    this.timerElement.textContent = word.length;
   }
 
   getWord() {
